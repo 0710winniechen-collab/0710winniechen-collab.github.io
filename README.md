@@ -166,7 +166,122 @@
         navResearch: "研究觀察",
 
         billsPill: "網站主軸",
-        bills
+        billsTitle: "美國各總統簽署最多主題的法案",
+        billsIntro: "這裡以純文字紀錄美國歷任總統任內簽署法案的核心主題分布。每一筆資料都可以逐步補上法案數量、代表性主題與立法背景。",
+        billsList: [
+          {
+            name: "［範例］總統姓名（任期年份）",
+            desc: "簽署最多主題：例如醫療、經濟、國防或社會福利。之後可直接把整理好的文字與數據貼在這裡。"
+          },
+          {
+            name: "［範例］下一位總統（任期年份）",
+            desc: "可以在這裡寫下該任期內簽署最多法案的政策領域與簡短觀察。"
+          }
+        ],
+
+        aboutPill: "個人主頁",
+        aboutTitle: "嗨，我是 Rui-Wen (Winnie)",
+        aboutBody: "這裡是我的個人小站，主軸放在整理美國各總統簽署最多主題的法案，並記錄我在立法政治與政策分析上的觀察。",
+        quoteBtn: "換一句小語",
+        quotes: [
+          "小彩蛋：議程、門檻與誰能簽名，往往比口號更早決定結果。",
+          "小彩蛋：先做出能動的第一版，再慢慢雕細節。",
+          "小彩蛋：被延後的問題，常常藏著最真實的權力結構。"
+        ],
+
+        resPill: "Research Notes",
+        resTitle: "研究觀察與筆記",
+        resBody: "整理立法審查、跨黨派協商、附帶決議與制度規則如何過濾政策訴求，記錄閱讀文獻與資料時的想法。"
+      },
+      en: {
+        navBills: "U.S. Presidents & Bills",
+        navAbout: "About",
+        navResearch: "Research Notes",
+
+        billsPill: "Main Focus",
+        billsTitle: "Top Bill Topics Signed by U.S. Presidents",
+        billsIntro: "A text-based archive tracking the most frequent policy topics in bills signed into law by U.S. presidents.",
+        billsList: [
+          {
+            name: "[Example] President Name (Term Years)",
+            desc: "Top topic signed: e.g., Healthcare, Economy, Defense, or Social Welfare. Replace with your findings anytime."
+          },
+          {
+            name: "[Example] Next President (Term Years)",
+            desc: "Add brief notes on the leading legislative themes and context for this administration."
+          }
+        ],
+
+        aboutPill: "About",
+        aboutTitle: "Hi, I'm Rui-Wen (Winnie)",
+        aboutBody: "Welcome to my site. My main focus here is tracking the most common topics of bills signed by U.S. presidents, alongside notes on legislative politics and policy analysis.",
+        quoteBtn: "New note",
+        quotes: [
+          "Easter egg: Agendas, thresholds, and signature power often shape outcomes before slogans do.",
+          "Easter egg: Ship a working v1 first, then polish.",
+          "Easter egg: Deferred questions often reveal the sharpest power dynamics."
+        ],
+
+        resPill: "Research Notes",
+        resTitle: "Research & Observations",
+        resBody: "Notes on legislative review, negotiations, institutional rules, and how policy claims are filtered."
+      }
+    };
+
+    let lang = "zh";
+    let qIdx = 0;
+
+    function render() {
+      const d = copy[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+
+      document.getElementById("nav-bills").textContent = d.navBills;
+      document.getElementById("nav-about").textContent = d.navAbout;
+      document.getElementById("nav-research").textContent = d.navResearch;
+
+      document.getElementById("bills-pill").textContent = d.billsPill;
+      document.getElementById("bills-title").textContent = d.billsTitle;
+      document.getElementById("bills-intro").textContent = d.billsIntro;
+      const listEl = document.getElementById("bills-list");
+      listEl.innerHTML = d.billsList
+        .map(item => `<div class="bill-entry"><h3>${item.name}</h3><p>${item.desc}</p></div>`)
+        .join("");
+
+      document.getElementById("about-pill").textContent = d.aboutPill;
+      document.getElementById("about-title").textContent = d.aboutTitle;
+      document.getElementById("about-body").textContent = d.aboutBody;
+      document.getElementById("quoteBtn").textContent = d.quoteBtn;
+      document.getElementById("quote-text").textContent = d.quotes[qIdx % d.quotes.length];
+
+      document.getElementById("res-pill").textContent = d.resPill;
+      document.getElementById("res-title").textContent = d.resTitle;
+      document.getElementById("res-body").textContent = d.resBody;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      render();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    document.getElementById("quoteBtn").addEventListener("click", () => {
+      qIdx += 1;
+      render();
+    });
+
     render();
   </script>
 </body>
