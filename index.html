@@ -3,11 +3,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rui-Wen (Winnie) Chen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- 讓手機上不會被縮得很小 -->
+  <title>Rui-Wen (Winnie) Chen</title> <!-- 瀏覽器分頁上顯示的標題 -->
   <style>
     /* ===== 1. 色彩變數區（想換網站配色改這裡就好） ===== */
-  :root {
+    /* :root 代表整個網頁；這裡定義的 --名稱，下面都用 var(--名稱) 取用 */
+    :root {
       --bg: #efe6dc;       /* 亮色模式：淺咖啡 / 拿鐵底色 */
       --card: #fcfaf7;     /* 亮色模式：偏暖的米白卡片，比純白更柔和 */
       --text: #2e2620;     /* 亮色模式：深咖啡黑文字 */
@@ -15,6 +16,7 @@
       --accent: #7a543e;   /* 亮色模式：重點色（焙茶褐 / 深咖啡） */
       --border: #dfd1c2;   /* 亮色模式：邊框與分隔線 */
     }
+    /* 當 <body> 被加上 dark 這個 class（按 🌗 按鈕時），會用下面這組色票蓋過上面的 */
     body.dark {
       /* 暗色模式色票 */
       --bg: #141816;
@@ -26,39 +28,42 @@
     }
 
     /* ===== 2. 全域排版與外框 ===== */
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; } /* 讓 padding 不會把元素撐得比設定的寬度還大 */
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* 字體：優先用使用者系統的預設字體 */
+      background: var(--bg);   /* 背景色用上面的 --bg */
+      color: var(--text);      /* 文字色用上面的 --text */
+      line-height: 1.75;       /* 行距，數字越大越鬆 */
     }
+    /* max-width 限制內容最寬 860px；margin: 0 auto 讓內容左右置中 */
     .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
 
     /* ===== 3. 頂部列與按鈕樣式 ===== */
     header {
+      /* flex：裡面的東西橫向排列；wrap：空間不夠時換行；space-between：左右兩端對齊 */
       display: flex; flex-wrap: wrap; gap: 12px;
       justify-content: space-between; align-items: center;
       margin-bottom: 24px;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; }
-    .controls { display: flex; gap: 8px; }
+    .brand { font-weight: 700; font-size: 1.15rem; } /* 左上角的名字：粗體 */
+    .controls { display: flex; gap: 8px; }           /* 右上角兩顆按鈕並排 */
     button {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+      padding: 7px 12px;        /* 按鈕內距：上下 7px、左右 12px */
+      border-radius: 999px;     /* 超大圓角 = 膠囊形 */
+      cursor: pointer;          /* 滑鼠移上去變成小手 */
       font-size: 0.9rem;
     }
+    /* 被選中（active）或滑鼠移上去（hover）時，邊框和文字變成重點色 */
     button.active, button:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
     nav {
-      display: flex; flex-wrap: wrap; gap: 8px;
+      display: flex; flex-wrap: wrap; gap: 8px;  /* 三個分頁按鈕橫向排列，放不下就換行 */
       margin-bottom: 22px;
     }
 
@@ -66,14 +71,15 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 18px;                      /* 卡片圓角 */
       padding: 28px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);  /* 很淡的陰影 */
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel { display: none; }          /* 每個分頁預設都隱藏 */
+    .tab-panel.active { display: block; }  /* 有 active 的才顯示（JS 切換分頁就是在加減這個 class） */
     .pill {
       display: inline-block;
+      /* color-mix：把重點色調淡（只留 14%）當底色，深淺色模式會自動跟著變 */
       background: color-mix(in srgb, var(--accent) 14%, transparent);
       color: var(--accent);
       padding: 4px 10px;
@@ -85,9 +91,9 @@
     /* ===== 5. 總統法案條目與彩蛋框 ===== */
     .bill-entry {
       padding: 16px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);  /* 每一筆下面畫一條分隔線 */
     }
-    .bill-entry:last-child {
+    .bill-entry:last-child {   /* 最後一筆不畫底線，也不留多餘的下方空間 */
       border-bottom: none;
       padding-bottom: 0;
     }
@@ -97,29 +103,30 @@
     }
     .bill-entry p {
       margin: 0;
-      color: var(--muted);
+      color: var(--muted);  /* 說明文字用比較淡的顏色 */
     }
     .quote-box {
       margin-top: 18px;
       padding: 14px 16px;
-      border-left: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);  /* 左邊一條重點色的線 */
       background: color-mix(in srgb, var(--accent) 6%, transparent);
       border-radius: 8px;
     }
   </style>
 </head>
 <body>
+  <!-- 注意：下面很多 id="..."（例如 bills-title）是給 JavaScript 找元素用的，改名的話 JS 裡也要一起改 -->
   <div class="wrap">
     <!-- 頁首：名字＋中英切換＋深淺色切換 -->
     <header>
       <div class="brand" id="brand">Rui-Wen (Winnie) Chen</div>
       <div class="controls">
-        <button id="langBtn" type="button">EN</button>
-        <button id="themeBtn" type="button">🌗</button>
+        <button id="langBtn" type="button">EN</button>   <!-- 中英切換（文字由 JS 更新） -->
+        <button id="themeBtn" type="button">🌗</button>  <!-- 深淺色切換 -->
       </div>
     </header>
 
-    <!-- 分頁導覽列 -->
+    <!-- 分頁導覽列：data-tab 的值要對應下面 <section id="panel-值"> -->
     <nav aria-label="Sections">
       <button class="tab-btn active" data-tab="bills" id="nav-bills">美國總統與法案</button>
       <button class="tab-btn" data-tab="about" id="nav-about">自我介紹</button>
@@ -135,6 +142,7 @@
           這裡以純文字紀錄美國歷任總統任內簽署法案的核心主題分布。每一筆資料都可以逐步補上法案數量、代表性主題與立法背景。
         </p>
 
+        <!-- 這裡的範例只是預設值，網頁載入後 JS 會用 copy 裡的 billsList 整個換掉，所以要改內容請改 copy -->
         <div id="bills-list">
           <div class="bill-entry">
             <h3>［範例］總統姓名（任期年份）</h3>
@@ -179,6 +187,7 @@
 
   <script>
     // ===== 雙語文案資料庫（以後改字、加學經歷、加小語都改這裡） =====
+    // 注意：zh 和 en 兩邊的欄位名稱（例如 billsIntro）要一樣，因為 render() 是用同一個名字去取
     const copy = {
       zh: {
         navBills: "美國總統與法案",
@@ -188,6 +197,7 @@
         billsPill: "網站主軸",
         billsTitle: "美國各總統簽署最多主題的法案",
         billsIntro: "這裡以純文字紀錄美國歷任總統任內簽署法案的核心主題分布。每一筆資料都可以逐步補上法案數量、代表性主題與立法背景。",
+        // billsList 是一個清單，每一筆用 { } 包起來，筆與筆之間要有逗號
         billsList: [
           {
             name: "［範例］總統姓名（任期年份）",
@@ -221,6 +231,7 @@
         resTitle: "研究觀察與筆記",
         resBody: "整理立法審查、跨黨派協商、附帶決議與制度規則如何過濾政策訴求，記錄閱讀文獻與資料時的想法。"
       },
+      // ↓↓↓ 以下是英文版，結構要跟上面的中文版一模一樣 ↓↓↓
       en: {
         navBills: "U.S. Presidents & Bills",
         navAbout: "About",
@@ -263,19 +274,124 @@
     };
 
     // ===== 狀態變數 =====
-    let lang = "zh";
-    let qIdx = 0;
+    let lang = "zh";  // 目前的語言："zh" 或 "en"
+    let qIdx = 0;     // 目前顯示第幾句小語（從 0 開始數）
 
-    // ===== 更新畫面文字 =====
+    // ===== 更新畫面文字（切換語言或第一次載入時都會執行） =====
     function render() {
-      const d = copy[lang];
-      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中文";
+      const d = copy[lang];  // d = 目前語言的那一包文字（中文或英文）
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";  // 同步更新 <html lang="..">
+      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中文";  // 現在是中文，按鈕就顯示「EN」，反之顯示「中文」
 
+      // 導覽列三顆按鈕的文字
       document.getElementById("nav-bills").textContent = d.navBills;
       document.getElementById("nav-about").textContent = d.navAbout;
       document.getElementById("nav-research").textContent = d.navResearch;
 
+      // 「美國總統與法案」分頁的小標籤與標題
       document.getElementById("bills-pill").textContent = d.billsPill;
       document.getElementById("bills-title").textContent = d.billsTitle;
-      document.getElementById("bills
+      // 【基本模式】下面 render() 裡的每一行都長這樣：
+      //   document.getElementById("某個id").textContent = d.某個欄位;
+      //   意思：找到網頁上 id 是「某個id」的元素，把它的文字換成 copy 裡的內容。
+      //   d 是目前語言（中文或英文）的那一包文字，在 render() 開頭用 const d = copy[lang] 定義。
+
+      // ===== 步驟 1：填入「美國總統與法案」分頁的介紹文字 =====
+      // 對應 HTML 裡的 <p id="bills-intro">；文字來源是 copy 裡的 billsIntro
+      document.getElementById("bills-intro").textContent = d.billsIntro;
+
+      // ===== 步驟 2：填入法案清單（一筆一筆總統） =====
+      // 找到 <div id="bills-list">，把裡面的內容整個換掉。
+      // 這裡用 innerHTML（可以放 HTML 標籤），因為要放的是 <div>、<h3> 這些標籤；
+      // 上面那種單純換文字的地方才用 textContent。
+      document.getElementById("bills-list").innerHTML = d.billsList
+        // .map：對 billsList 裡的每一筆資料（這裡叫 b）各做一次，把它變成一段 HTML。
+        // ${b.name} 會換成那一筆的 name，${b.desc} 會換成 desc。
+        // 想新增總統：到 copy 裡的 billsList 多加一筆 { name: "...", desc: "..." }，
+        // 中文和英文兩邊都要加，筆與筆之間要有逗號。
+        .map(b => `<div class="bill-entry"><h3>${b.name}</h3><p>${b.desc}</p></div>`)
+        // .join("")：把每一筆的 HTML 接成一長串；"" 代表中間不加任何符號。
+        .join("");
+
+      // ===== 步驟 3：填入「自我介紹」分頁的文字 =====
+      // 小標籤、標題、內文，各對應 HTML 裡同名的 id
+      document.getElementById("about-pill").textContent = d.aboutPill;
+      document.getElementById("about-title").textContent = d.aboutTitle;
+      document.getElementById("about-body").textContent = d.aboutBody;
+      document.getElementById("edu-title").textContent = d.eduTitle;
+
+      // ===== 步驟 4：填入學經歷列點 =====
+      // 做法跟步驟 2 一樣，只是每一筆包成 <li>（列點的一項）。
+      // 想新增學經歷：到 copy 裡的 eduList 多加一行 "文字"，
+      // 前一行結尾要有逗號，中英文兩邊都要加。
+      document.getElementById("edu-list").innerHTML = d.eduList.map(t => `<li>${t}</li>`).join("");
+
+      // ===== 步驟 5：填入小語區塊 =====
+      // 按鈕上的字（「換一句小語」／「New note」）
+      document.getElementById("quoteBtn").textContent = d.quoteBtn;
+      // qIdx 是目前顯示第幾句（從 0 開始）。
+      // % 是取餘數：如果共有 3 句，qIdx 變成 3 時餘數是 0，就會回到第一句，不會超出範圍。
+      document.getElementById("quote-text").textContent = d.quotes[qIdx % d.quotes.length];
+
+      // ===== 步驟 6：填入「研究觀察」分頁的文字 =====
+      document.getElementById("res-pill").textContent = d.resPill;
+      document.getElementById("res-title").textContent = d.resTitle;
+      document.getElementById("res-body").textContent = d.resBody;
+    }
+    // 上面這個 } 是 render() 的結尾。
+    // render() 只是「定義」好這個動作，要等到被呼叫（最下面的 render();）才會真的執行。
+
+
+    // ===== 步驟 7：分頁切換 =====
+    // 找出所有 class 是 tab-btn 的按鈕（導覽列那三顆），一顆一顆綁上「被點擊時要做的事」。
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      // addEventListener("click", ...)：當這顆按鈕被點擊，就執行後面 { } 裡的內容
+      btn.addEventListener("click", () => {
+        // 先把所有按鈕的 active 拿掉（按鈕不再是「選中」的樣子）
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        // 再把所有分頁的 active 拿掉。CSS 裡 .tab-panel 預設是 display: none，沒有 active 就是隱藏
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        // 只有剛剛點的那顆按鈕加回 active
+        btn.classList.add("active");
+        // btn.dataset.tab 讀的是按鈕上的 data-tab="..."（例如 "bills"），
+        // 加上 "panel-" 變成 "panel-bills"，去找同名 id 的區塊，加上 active 讓它顯示。
+        // 想新增分頁需要三件事：
+        //   1. 多一顆按鈕 <button class="tab-btn" data-tab="xxx">
+        //   2. 多一個區塊 <section class="tab-panel" id="panel-xxx">
+        //   3. 到 copy 和 render() 補上它的文字
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ===== 步驟 8：中英切換 =====
+    // 點右上角的 EN／中文 按鈕時：
+    document.getElementById("langBtn").addEventListener("click", () => {
+      // 如果現在是 "zh" 就改成 "en"，否則改成 "zh"（? : 是簡寫版的 if else）
+      lang = lang === "zh" ? "en" : "zh";
+      // 語言換了，重新執行一次 render()，整個頁面的文字就跟著換
+      render();
+    });
+
+    // ===== 步驟 9：深淺色切換 =====
+    // 點 🌗 按鈕時，在 <body> 上開關一個叫 dark 的 class。
+    // toggle 的意思是：有就拿掉、沒有就加上。
+    // CSS 裡的 body.dark { ... } 會把色彩變數換成暗色版，所以整站顏色一起變。
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    // ===== 步驟 10：換一句小語 =====
+    document.getElementById("quoteBtn").addEventListener("click", () => {
+      // qIdx 加 1，同樣用 % 繞回開頭。這裡用 copy[lang] 是因為在 render() 外面看不到 d。
+      qIdx = (qIdx + 1) % copy[lang].quotes.length;
+      // 把新的那一句寫進畫面
+      document.getElementById("quote-text").textContent = copy[lang].quotes[qIdx];
+    });
+
+    // ===== 步驟 11：網頁一載入就先執行一次 render() =====
+    // 沒有這一行，頁面會停在 HTML 裡寫死的原始文字，學經歷列點也會是空的。
+    render();
+  </script>
+  <!-- </script> 是 JavaScript 區塊的結尾；</body> 和 </html> 是整個網頁的結尾 -->
+</body>
+</html>
